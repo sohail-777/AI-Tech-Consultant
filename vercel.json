@@ -1,0 +1,18 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "task1-knowledge-brain": {
+      "root": "task1-knowledge-brain",
+      "framework": "fastapi"
+    },
+    "task2-inbox-agent": {
+      "root": "task2-inbox-agent",
+      "framework": "express"
+    },
+    "task3-meeting-to-scope": {
+      "root": "task3-meeting-to-scope",
+      "framework": "fastapi"
+    }
+  },
+  "rewrites": []
+}
