@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Meeting to Scope</title>
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--mut:#666;--card:#f5f6f8;--bd:#d9dce1;--ok:#0a7d33;--warn:#b45309;--bad:#b91c1c;--pri:#2563eb}
+@media(prefers-color-scheme:dark){:root{--bg:#15171a;--fg:#eee;--mut:#9aa;--card:#1f2226;--bd:#333}}
+body{font:15px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--fg);max-width:960px;margin:0 auto;padding:16px}
+textarea{width:100%;min-height:150px;padding:10px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--fg);font:13px monospace}
+button{padding:8px 14px;border:0;border-radius:8px;background:var(--pri);color:#fff;cursor:pointer;margin:4px 4px 4px 0}button.sec{background:#6b7280}button.bad{background:var(--bad)}
+pre{background:var(--card);padding:12px;border-radius:10px;white-space:pre-wrap;overflow-x:auto}.mut{color:var(--mut)}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--bd);padding:6px;text-align:left;vertical-align:top}
+.added{color:var(--ok)}.removed{color:var(--bad)}.modified{color:var(--warn)}.out_of_scope{color:var(--bad);font-weight:600}
+.tab{display:inline-block;padding:6px 12px;cursor:pointer;border-bottom:2px solid transparent}.tab.on{border-color:var(--pri)}
+.alert{border:1px solid var(--warn);color:var(--warn);border-radius:8px;padding:8px 12px;margin:8px 0}
+</style></head><body>
+<h1>Meeting → Scope of Work</h1>
+<p class="mut">Nothing reaches the client until a human approves it. Paste a transcript (<code>[hh:mm:ss] Name (Client|Consultant): text</code>).</p>
+<input id="name" placeholder="Project name" value="Harbor Home Goods website"> <select id="kind"><option value="initial">First meeting</option><option value="followup">Follow-up meeting</option></select>
+<textarea id="tr"></textarea><div><button id="go">Analyse</button><span id="msg" class="mut"></span></div>
+<div id="out"></div>
+<script>
+let pid=null;const $=id=>document.getElementById(id);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
+async function api(p,b){const r=await fetch(p,b?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}:{});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.detail||r.status);return j}
+$('go').onclick=async()=>{try{$('msg').textContent=' working…';if(!pid||$('kind').value==='initial'&&false){}
+ if(!pid)pid=(await api('/projects',{name:$('name').value})).id;
+ const r=await api('/projects/'+pid+'/meetings',{transcript:$('tr').value,kind:$('kind').value});$('msg').textContent=' version '+r.version+' ready for review';await show(r.version)}catch(e){$('msg').textContent=' failed: '+e.message;$('msg').style.color='var(--bad)'}};
+async function show(n){const v=await api('/projects/'+pid+'/versions/'+n),p=v.payload,o=$('out');o.textContent='';
+ o.append(el('h3','','Version '+n+' — '+v.status));
+ if(p.analysis.unverified_quotes.length)o.append(el('div','alert','Some quotes could not be verified against the transcript: '+p.analysis.unverified_quotes.join('; ')));
+ if(p.change_report){const t=el('table');t.innerHTML='<tr><th>Change</th><th>Item</th><th>Summary</th></tr>';p.change_report.changes.filter(c=>c.kind!=='unchanged').forEach(c=>{const r=t.insertRow();const a=r.insertCell();a.textContent=c.kind.toUpperCase();a.className=c.kind;r.insertCell().textContent=c.requirement_id;r.insertCell().textContent=c.summary+(c.needs_quote?' (quote extra)':'')});o.append(el('h4','','Change report vs approved v'+p.change_report.baseline_version),t);p.change_report.fact_changes.forEach(f=>o.append(el('div','alert',f)));o.append(el('div','mut','Hours: '+p.change_report.hours_before+' → '+p.change_report.hours_after))}
+ const rt=el('table');rt.innerHTML='<tr><th>ID</th><th>Requirement</th><th>Status</th><th>Feasibility</th><th>Source</th></tr>';
+ p.analysis.requirements.forEach(r=>{const x=rt.insertRow();x.insertCell().textContent=r.id;x.insertCell().textContent=r.description+(r.removed?' (REMOVED)':'');x.insertCell().textContent=r.status+' / '+r.priority;x.insertCell().textContent=r.feasibility?r.feasibility.classification:'-';x.insertCell().textContent=r.refs[0]?r.refs[0].meeting_id+' '+r.refs[0].timestamp:''});
+ o.append(el('h4','','Requirements'),rt,el('h4','','Estimate: '+p.estimate.total_expected+' h (range '+p.estimate.total_low+'–'+p.estimate.total_high+') ≈ '+p.estimate.indicative_price_expected+' '+p.estimate.currency+' indicative'));
+ const tabs=[['Scope','scope_md'],['Proposal','proposal_md']];const pre=el('pre','',p.scope_md);tabs.forEach(([n2,k])=>{const t=el('span','tab',n2);t.onclick=()=>pre.textContent=p[k];o.append(t)});o.append(pre);
+ const bar=el('div');[['Approve','approve',''],['Reject','reject','bad']].forEach(([l,a,c])=>{const b=el('button',c,l);b.onclick=async()=>{const who=prompt('Reviewer name?')||'';if(who.length<2)return;await api('/projects/'+pid+'/versions/'+n+'/'+a,{reviewer:who,reason:'ui'});show(n)};bar.append(b)});
+ const s=el('button','sec','Send to client (simulated)');s.onclick=async()=>{try{await api('/projects/'+pid+'/versions/'+n+'/send',{to_client:'client@example.com'});alert('Sent (simulated)');show(n)}catch(e){alert('Blocked: '+e.message)}};bar.append(s);o.append(bar)}
+fetch('/samples/A').then(r=>r.ok?r.text():'').then(t=>{$('tr').value=t});
+</script></body></html>

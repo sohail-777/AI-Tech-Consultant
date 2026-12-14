@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Knowledge Brain</title>
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--mut:#666;--card:#f5f6f8;--ok:#0a7d33;--warn:#b45309;--bd:#d9dce1}
+@media(prefers-color-scheme:dark){:root{--bg:#15171a;--fg:#eee;--mut:#9aa;--card:#1f2226;--bd:#333}}
+body{font:16px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--fg);max-width:780px;margin:0 auto;padding:16px}
+h1{font-size:1.3rem}.row{display:flex;gap:8px}input{flex:1;padding:10px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--fg)}
+button{padding:10px 16px;border:0;border-radius:8px;background:#2563eb;color:#fff;cursor:pointer}
+.msg{background:var(--card);border-radius:10px;padding:12px;margin:12px 0;white-space:pre-wrap}
+.badge{display:inline-block;font-size:.75rem;padding:2px 8px;border-radius:99px;border:1px solid var(--bd)}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.src a{color:inherit}.mut{color:var(--mut);font-size:.85rem}
+</style></head><body>
+<h1>Knowledge Brain — ask the help center</h1>
+<div class="row"><input id="q" placeholder="e.g. How do I change my site logo?" autofocus><button id="go">Ask</button></div>
+<div id="out"></div>
+<script>
+const out=document.getElementById('out'),q=document.getElementById('q');
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+async function ask(){const question=q.value.trim();if(question.length<3)return;
+ const box=el('div','msg','Thinking…');out.prepend(box);
+ try{const r=await fetch('/query',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({question})});
+  if(!r.ok)throw new Error('Knowledge service error '+r.status);
+  const d=await r.json();box.textContent='';
+  const b=el('span','badge '+(d.status==='answered'?'ok':'warn'),d.status==='answered'?'Answered':'Not enough evidence — sent to a human expert (#'+d.escalation_id+')');
+  box.append(b,el('div','',d.answer));
+  box.append(el('div','mut','Evidence strength '+d.confidence+' (retrieval-based, not a probability)'));
+  d.sources.forEach(s=>{const p=el('div','src mut');const a=el('a','',s.title+' — '+(s.section||''));a.href=s.url;a.target='_blank';a.rel='noopener';p.append('Source: ',a);
+   s.image_urls.forEach((u,i)=>{const l=el('a','',' [screenshot '+(i+1)+']');l.href=u;l.target='_blank';l.rel='noopener';p.append(l)});box.append(p)});
+ }catch(e){box.textContent='Knowledge service unavailable: '+e.message;box.className='msg warn'}}
+document.getElementById('go').onclick=ask;q.onkeydown=e=>{if(e.key==='Enter')ask()};
+</script></body></html>

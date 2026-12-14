@@ -1,0 +1,22 @@
+{"id":"KB-001","type":"direct","q":"How do I change my website logo?","expect_url":"/a/logo"}
+{"id":"KB-002","type":"direct","q":"Where do I paste my Stripe API key?","expect_url":"/a/stripe"}
+{"id":"KB-003","type":"direct","q":"How long do I have to request a refund on a membership subscription?","expect_url":"/a/stripe","expect_text":"30 days"}
+{"id":"KB-004","type":"direct","q":"Is a price range search filter available?","expect_url":"/a/search","expect_text":"Price range"}
+{"id":"KB-005","type":"direct","q":"How can I add a Brand attribute to my listings?","expect_url":"/a/customfields"}
+{"id":"KB-006","type":"direct","q":"How do I turn on responsive mode for phones?","expect_url":"/a/mobile"}
+{"id":"KB-007","type":"direct","q":"How do I edit the welcome email sent when someone signs up?","expect_url":"/a/emailnotify"}
+{"id":"KB-008","type":"direct","q":"Will cancelling a membership plan refund the current period?","expect_url":"/a/cancel"}
+{"id":"KB-009","type":"direct","q":"How do I create a percent discount coupon with an expiry date?","expect_url":"/a/coupons"}
+{"id":"KB-010","type":"direct","q":"How long can a meta title be before it is truncated?","expect_url":"/a/seo","expect_text":"60 characters"}
+{"id":"KB-011","type":"direct","q":"How long does a DNS change take when connecting a custom domain?","expect_url":"/a/domain","expect_text":"24 hours"}
+{"id":"KB-012","type":"direct","q":"How many days are site backups kept?","expect_url":"/a/backup","expect_text":"14 days"}
+{"id":"KB-013","type":"direct","q":"Which role lets a user edit content but not see billing?","expect_url":"/a/roles"}
+{"id":"KB-014","type":"multi","q":"Can I use custom fields as search filters and how do I enable the category filter?","expect_url":"/a/customfields","expect_url2":"/a/search"}
+{"id":"KB-015","type":"multi","q":"How do I turn on responsive mode and choose a mobile menu style?","expect_url":"/a/mobile"}
+{"id":"KB-016","type":"image","q":"What does the restore backup dialog screenshot show?","expect_url":"/a/backup","expect_kind":"image"}
+{"id":"KB-017","type":"image","q":"Where is the logo upload button in the screenshot?","expect_url":"/a/logo","expect_kind":"image"}
+{"id":"KB-018","type":"abstain","q":"Does the platform support blockchain wallet payouts for crypto?"}
+{"id":"KB-019","type":"abstain","q":"What is the CEO's favourite colour of pizza topping?"}
+{"id":"KB-020","type":"abstain","q":"How do I configure quantum encryption for the member portal?"}
+{"id":"KB-021","type":"abstain","q":"Can the system translate listings into Klingon automatically?"}
+{"id":"KB-022","type":"paraphrase","q":"I want my storefront picture at the top of the site replaced, what do I click?","expect_url":"/a/logo"}

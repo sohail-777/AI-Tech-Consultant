@@ -1,0 +1,9 @@
+.env
+__pycache__/
+*.pyc
+node_modules/
+dist/
+data/*.sqlite3
+data/state.json
+data/prompts.json
+.pytest_cache/

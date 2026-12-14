@@ -1,0 +1,11 @@
+{
+  "versions": [
+    {
+      "version": "v1",
+      "createdAt": "2026-12-14T10:44:20.155Z",
+      "note": "baseline",
+      "rules": []
+    }
+  ],
+  "active": "v1"
+}

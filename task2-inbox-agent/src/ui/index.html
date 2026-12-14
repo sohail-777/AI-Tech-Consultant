@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inbox Agent — review</title>
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--mut:#666;--card:#f5f6f8;--bd:#d9dce1;--ok:#0a7d33;--warn:#b45309;--bad:#b91c1c;--pri:#2563eb}
+@media(prefers-color-scheme:dark){:root{--bg:#15171a;--fg:#eee;--mut:#9aa;--card:#1f2226;--bd:#333}}
+*{box-sizing:border-box}body{font:15px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--fg);margin:0}
+header{padding:12px 16px;border-bottom:1px solid var(--bd);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+main{display:grid;grid-template-columns:300px 1fr;min-height:calc(100vh - 54px)}
+@media(max-width:800px){main{grid-template-columns:1fr}}
+#list{border-right:1px solid var(--bd);overflow:auto}.item{padding:10px 14px;border-bottom:1px solid var(--bd);cursor:pointer}.item:hover,.item.sel{background:var(--card)}
+.badge{display:inline-block;font-size:.72rem;padding:1px 8px;border-radius:99px;border:1px solid var(--bd);margin-right:4px}
+.high{color:var(--bad)}.medium{color:var(--warn)}.low{color:var(--ok)}
+#detail{padding:16px;max-width:820px}.box{background:var(--card);border-radius:10px;padding:12px;margin:10px 0;white-space:pre-wrap}
+textarea{width:100%;min-height:180px;padding:10px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--fg);font:inherit}
+button{padding:8px 14px;border:0;border-radius:8px;background:var(--pri);color:#fff;cursor:pointer;margin:4px 4px 4px 0}button.sec{background:#6b7280}button.bad{background:var(--bad)}
+.mut{color:var(--mut);font-size:.85rem}.alert{border:1px solid var(--warn);color:var(--warn);border-radius:8px;padding:8px 12px;margin:8px 0}
+</style></head><body>
+<header><b>Inbox Agent</b><span class="mut" id="health"></span><span class="mut" id="auto"></span>
+<button class="sec" id="load">Load sample emails</button></header>
+<main><div id="list"></div><div id="detail"><p class="mut">Select an email.</p></div></main>
+<script>
+const $=id=>document.getElementById(id);let rows=[],sel=null;
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
+async function api(p,o){const r=await fetch(p,o&&{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(o)});if(!r.ok)throw new Error(p+' '+r.status);return r.json()}
+async function refresh(){rows=await api('/api/emails');const l=$('list');l.textContent='';rows.forEach(r=>{const d=r.draft,i=el('div','item'+(sel===r.email.id?' sel':''));
+ i.append(el('div','',r.email.subject.slice(0,60)));const m=el('div','mut');m.append(el('span','badge '+(d?.risk||''),d?.category||'…'));if(r.sent)m.append(el('span','badge low','sent'));else if(d?.requiresHumanApproval)m.append(el('span','badge','needs review'));i.append(m);i.onclick=()=>{sel=r.email.id;show(r);refresh()};l.append(i)})}
+function show(r){const d=r.draft,p=$('detail');p.textContent='';p.append(el('h3','',r.email.subject),el('div','mut','From '+r.email.from));p.append(el('div','box',r.email.body));
+ if(!d)return;const b=el('div','');b.append(el('span','badge '+d.risk,d.risk+' risk'),el('span','badge','knowledge: '+d.knowledgeStatus),el('span','badge',d.category),el('span','badge','prompt '+d.promptVersion));p.append(b);
+ if(d.knowledgeStatus==='unavailable')p.append(el('div','alert','Knowledge service unavailable — no draft was generated. Write a reply manually or retry later.'));
+ d.flags.forEach(f=>p.append(el('div','alert','Flag: '+f)));
+ p.append(el('div','mut','Summary: '+d.summary));d.sources.forEach(s=>{const a=el('a','',s.title);a.href=s.url;a.target='_blank';a.rel='noopener';const w=el('div','mut','Evidence: ');w.append(a);p.append(w)});
+ if(d.nextAction)p.append(el('div','mut','Next: '+d.nextAction+(d.followUpDate?' (by '+d.followUpDate+')':'')));
+ if(r.sent){p.append(el('div','box','Sent by '+r.sent.by+':\n'+r.sent.text));return}
+ const t=el('textarea');t.value=d.reply;p.append(t);const tags=['too_long','too_formal','too_casual','missing_greeting','missing_link','wrong_facts','wrong_tone','other'];
+ const sel2=el('select');tags.forEach(x=>sel2.append(new Option(x,x)));sel2.style.margin='6px 6px 6px 0';p.append(el('span','mut','Reason for change: '),sel2);
+ const act=async a=>{try{const res=await api('/api/emails/'+encodeURIComponent(r.email.id)+'/review',{action:a,finalReply:t.value,reasonTags:a==='approve'?[]:[sel2.value]});alert('Outcome: '+res.outcome+(res.sent?' (sent — simulated outbox)':''));sel=null;await refresh();await status();$('detail').textContent=''}catch(e){alert('Failed: '+e.message)}};
+ [['Approve & send','approve',''],['Send my edits','edit','sec'],['Reject & send mine','reject','bad'],['Needs expert','escalate','sec']].forEach(([n,a,c])=>{const bt=el('button',c,n);bt.onclick=()=>act(a);p.append(bt)})}
+async function status(){const h=await api('/api/health'),a=await api('/api/autonomy');$('health').textContent='LLM: '+h.llm+' · prompts '+h.promptVersion;$('auto').textContent='Autonomy: '+(a.global?'ON':'OFF')+' · unchanged-approval rate '+(a.stats.approvedUnchangedRate*100).toFixed(0)+'%'}
+$('load').onclick=async()=>{const s=await (await fetch('/samples.json')).json();for(const e of s.slice(0,6)){await api('/api/emails',e)}await refresh()};
+status();refresh();
+</script></body></html>

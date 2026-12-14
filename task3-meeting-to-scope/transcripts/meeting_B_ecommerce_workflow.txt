@@ -1,0 +1,21 @@
+# meeting_id: B
+# project: Kite & Co store workflow
+# date: 2026-11-05
+# NOTE: SAMPLE role-play transcript placeholder. Replace with your own recorded meeting.
+[00:00:04] Sam (Consultant): Hi Ravi, let's talk about your store workflow.
+[00:00:12] Ravi (Client): Our checkout is too long. We want guest checkout so people don't have to create an account.
+[00:00:30] Sam (Consultant): Understood. Is guest checkout a must-have?
+[00:00:35] Ravi (Client): Yes, guest checkout is a must.
+[00:00:55] Ravi (Client): We also need order notifications. Customers should get an email when the order ships, and ideally an SMS as well.
+[00:01:12] Sam (Consultant): Email is confirmed. SMS?
+[00:01:17] Ravi (Client): SMS is a nice to have, not sure about the cost of it.
+[00:01:45] Ravi (Client): We need to integrate a payment provider. We use Razorpay today but we would like to add Stripe for international customers.
+[00:02:05] Sam (Consultant): Is Stripe a requirement or an idea?
+[00:02:10] Ravi (Client): It is a requirement, we have customers in Europe now.
+[00:02:40] Ravi (Client): Can we also show estimated delivery dates on the product page? Maybe from the courier API, I'm not sure which courier yet.
+[00:03:00] Sam (Consultant): We would need the courier's API details first.
+[00:03:10] Ravi (Client): I will ask them. Our target is to go live by the end of February.
+[00:03:30] Sam (Consultant): Budget range?
+[00:03:34] Ravi (Client): We haven't decided on the budget yet.
+[00:03:50] Ravi (Client): We need an order status page where customers can track their order.
+[00:04:05] Sam (Consultant): Agreed, I'll include that.

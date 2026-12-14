@@ -1,0 +1,17 @@
+# meeting_id: C
+# project: Harbor Home Goods website
+# follow_up_of: A
+# date: 2026-11-17
+# NOTE: SAMPLE follow-up transcript placeholder (changes Meeting A). Replace with your own recorded follow-up.
+[00:00:06] Alex (Consultant): Welcome back, Dana. You wanted to change a few things since our first meeting.
+[00:00:15] Dana (Client): Yes. We no longer need the AI search. Let's drop that completely, it's too risky for now.
+[00:00:34] Alex (Consultant): Understood, AI search is removed from scope.
+[00:00:42] Dana (Client): For the filters, we want to add a brand filter. And the color filter is not needed any more, we don't have clean color data.
+[00:01:05] Alex (Consultant): So price range, category and brand are the filters now?
+[00:01:10] Dana (Client): Yes, price range, category and brand are confirmed.
+[00:01:35] Dana (Client): We also need a product comparison feature so customers can compare up to four products side by side.
+[00:01:50] Alex (Consultant): That is new compared with the first meeting, I will flag it as additional work.
+[00:02:05] Dana (Client): Fine. And the mobile menu fix is still a must.
+[00:02:30] Dana (Client): The launch date has changed. We must launch before March 20 instead of April 15, because the sale moved earlier.
+[00:02:50] Alex (Consultant): That timeline is tighter, we will need to re-estimate.
+[00:03:05] Dana (Client): The budget stays around 6000 dollars.

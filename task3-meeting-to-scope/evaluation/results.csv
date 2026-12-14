@@ -1,0 +1,25 @@
+task,case_id,model,passed,latency_ms,cost_usd,failure_reason
+scope,SC-001,heuristic,True,3.8,0.0,
+scope,SC-002,heuristic,True,0.5,0.0,
+scope,SC-003,heuristic,True,0.3,0.0,
+scope,SC-004,heuristic,False,0.2,0.0,missed requirement(s): ['export']
+scope,SC-005,heuristic,True,0.2,0.0,
+scope,SC-006,heuristic,True,0.2,0.0,
+scope,SC-007,heuristic,False,0.3,0.0,missed requirement(s): ['sms']; hedged item not marked unclear: ['sms']
+scope,SC-008,heuristic,True,0.1,0.0,
+scope,SC-009,heuristic,True,0.1,0.0,
+scope,SC-010,heuristic,True,0.2,0.0,
+scope,SC-011,heuristic,True,0.2,0.0,
+scope,SC-012,heuristic,False,0.2,0.0,missed requirement(s): ['assistant']; hedged item not marked unclear: ['assistant']
+scope,SC-013,heuristic,True,0.2,0.0,
+scope,SC-014,heuristic,True,0.1,0.0,
+scope,SC-015,heuristic,True,6.3,0,
+scope,SC-016,heuristic,True,7.1,0,
+scope,SC-017,heuristic,True,5.8,0,
+scope,SC-018,heuristic,True,3.6,0,
+scope,SC-019,heuristic,True,3.2,0,
+scope,SC-020,heuristic,True,4.0,0,
+scope,SC-021,heuristic,True,2.2,0,
+scope,SC-022,heuristic,True,2.1,0,
+scope,SC-023,heuristic,True,305.1,0,
+scope,SC-024,heuristic,True,5.2,0,

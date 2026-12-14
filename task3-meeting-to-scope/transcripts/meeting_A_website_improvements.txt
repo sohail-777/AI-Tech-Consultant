@@ -1,0 +1,26 @@
+# meeting_id: A
+# project: Harbor Home Goods website
+# date: 2026-11-03
+# NOTE: SAMPLE role-play transcript written as a placeholder. The brief requires YOU to role-play and record real meetings; replace this file with your own transcript (same "[hh:mm:ss] Speaker: text" format).
+[00:00:05] Alex (Consultant): Thanks for joining, Dana. Tell me what is not working on the site today.
+[00:00:14] Dana (Client): Our website search is not great. Customers type a product name and get random results, so they leave.
+[00:00:31] Alex (Consultant): How many products are in the catalogue?
+[00:00:36] Dana (Client): Around 1,200 products across about 15 categories.
+[00:00:52] Dana (Client): We want customers to find products faster. I need filters on the search page for price range, color and category.
+[00:01:10] Alex (Consultant): Okay, price range, color and category. Is that confirmed as the list?
+[00:01:16] Dana (Client): Yes, those three are confirmed. Those are a must.
+[00:01:40] Dana (Client): Also the mobile experience is poor. The menu is hard to use on a phone and the pages load slowly.
+[00:01:58] Alex (Consultant): Which part matters most on mobile?
+[00:02:04] Dana (Client): The mobile menu. We should fix the menu first, speed is a nice to have.
+[00:02:30] Dana (Client): Maybe we could add some AI search as well, where customers type a sentence like "a blue lamp for a kids room". I'm not sure how it would work.
+[00:02:48] Alex (Consultant): We would need to look at what the platform already supports before we promise that.
+[00:02:55] Dana (Client): Fine, treat the AI search as optional for now.
+[00:03:20] Alex (Consultant): What does success look like for you?
+[00:03:26] Dana (Client): Customers should be able to filter and reach a product in under three clicks.
+[00:03:50] Alex (Consultant): Any deadline?
+[00:03:54] Dana (Client): We must launch before our spring sale on April 15.
+[00:04:10] Alex (Consultant): And budget?
+[00:04:14] Dana (Client): Our budget is around 6000 dollars, but we are flexible if the value is there.
+[00:04:40] Alex (Consultant): Who provides the product data, like colors?
+[00:04:46] Dana (Client): My team will fill in the color field for every product. We need that done by the end of January.
+[00:05:05] Alex (Consultant): Great. I will send a scope after the meeting.

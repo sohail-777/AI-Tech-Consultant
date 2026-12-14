@@ -1,0 +1,50 @@
+{
+  "interactions": [
+    {
+      "emailId": "E003",
+      "originalEmail": "Where do I set up our own domain name for the site? We bought it from a registrar yesterday.",
+      "predictedCategory": "how_to",
+      "sources": [
+        "https://help.example.com/a/domain",
+        "https://help.example.com/a/customfields",
+        "https://help.example.com/a/backup",
+        "https://help.example.com/a/stripe",
+        "https://help.example.com/a/coupons"
+      ],
+      "draft": "Hi Ana,\n\nThanks for reaching out. From \"Connect a custom domain\" (Domain setup): Point the A record of your domain to the server IP shown in Domain Settings, then click Verify. DNS changes can take 24 hours. [1]\n\nSource: https://help.example.com/a/domain\n\nBest regards,\nSupport Team",
+      "finalReply": "Hi Ana,\n\nThanks for reaching out. From \"Connect a custom domain\" (Domain setup): Point the A record of your domain to the server IP shown in Domain Settings, then click Verify. DNS changes can take 24 hours. [1]\n\nSource: https://help.example.com/a/domain\n\nBest regards,\nSupport Team",
+      "outcome": "approved_unchanged",
+      "reasonTags": [],
+      "promptVersion": "v1/cls-v1",
+      "model": "template-from-evidence",
+      "flags": [
+        "classifier_fallback"
+      ],
+      "audit": false,
+      "id": "int-1",
+      "ts": "2026-12-14T12:03:15.977Z",
+      "similarity": 1
+    }
+  ],
+  "autonomy": {
+    "how_to": {
+      "consecutiveUnchanged": 0,
+      "eligible": false,
+      "enabled": false,
+      "autoSent": 0,
+      "sinceAudit": 0,
+      "recent": [
+        "approved_unchanged"
+      ],
+      "neverAutonomous": false
+    }
+  },
+  "globalAutonomy": false,
+  "sent": {
+    "E003": {
+      "text": "Hi Ana,\n\nThanks for reaching out. From \"Connect a custom domain\" (Domain setup): Point the A record of your domain to the server IP shown in Domain Settings, then click Verify. DNS changes can take 24 hours. [1]\n\nSource: https://help.example.com/a/domain\n\nBest regards,\nSupport Team",
+      "ts": "2026-12-14T12:03:15.973Z",
+      "by": "reviewer"
+    }
+  }
+}
